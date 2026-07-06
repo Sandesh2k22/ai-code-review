@@ -1,18 +1,44 @@
 package com.codereview.engine;
 
 import com.codereview.engine.analyzer.RuleEngine;
-import com.codereview.engine.parser.JavaASTParser;
+import com.codereview.engine.model.AnalysisReport;
 import com.codereview.engine.model.Issue;
+import com.codereview.engine.parser.JavaASTParser;
+import com.codereview.engine.report.ConsoleReportFormatter;
+import com.codereview.engine.report.JsonReportFormatter;
+import com.codereview.engine.report.ReportFormatter;
 import com.github.javaparser.ast.CompilationUnit;
 
 import java.io.File;
 import java.util.List;
 
+/**
+ * Command-line entry point.
+ *
+ * <p>Usage: {@code Main [path/to/File.java] [--format=text|json]}
+ * (defaults to the bundled sample file and text output).
+ */
 public class Main {
+
+    private static final String DEFAULT_FILE = "src/main/resources/sample/SampleTest.java";
 
     public static void main(String[] args) {
 
-        File file = new File("src/main/resources/sample/SampleTest.java");
+        String path = DEFAULT_FILE;
+        String format = "text";
+        for (String arg : args) {
+            if (arg.startsWith("--format=")) {
+                format = arg.substring("--format=".length()).trim().toLowerCase();
+            } else if (!arg.startsWith("--")) {
+                path = arg;
+            }
+        }
+
+        File file = new File(path);
+        if (!file.exists()) {
+            System.err.println("Source file not found: " + file.getAbsolutePath());
+            System.exit(1);
+        }
 
         JavaASTParser parser = new JavaASTParser();
         CompilationUnit cu = parser.parse(file);
@@ -20,17 +46,20 @@ public class Main {
         RuleEngine engine = new RuleEngine();
         List<Issue> issues = engine.execute(cu, file.getName());
 
-//        System.out.println("Code Review Issues:");
-//        issues.forEach(System.out::println);
-        
-        System.out.println("\n====== CODE REVIEW REPORT ======\n");
+        AnalysisReport report = new AnalysisReport(file.getName(), issues);
+        ReportFormatter formatter = formatterFor(format);
 
-        if (issues.isEmpty()) {
-            System.out.println("No code quality issues found 👍");
-        } else {
-            issues.forEach(issue -> System.out.println(issue));
-        }
+        System.out.println(formatter.format(report));
+    }
 
-        System.out.println("\n================================");
+    private static ReportFormatter formatterFor(String format) {
+        return switch (format) {
+            case "json" -> new JsonReportFormatter();
+            case "text", "console" -> new ConsoleReportFormatter();
+            default -> {
+                System.err.println("Unknown format '" + format + "'; using text");
+                yield new ConsoleReportFormatter();
+            }
+        };
     }
 }

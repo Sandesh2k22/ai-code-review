@@ -1,0 +1,14 @@
+# Maven build output
+target/
+
+# Log files
+*.log
+
+# OS / editor cruft
+.DS_Store
+*.swp
+
+# IDE (keep existing Eclipse project files already tracked; ignore local prefs)
+.idea/
+*.iml
+.vscode/
