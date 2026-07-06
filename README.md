@@ -26,6 +26,7 @@ be embedded (as a library) by higher-level services later on.
 - Java 17+ (built/tested on 21)
 - Maven
 - Spring Boot 3.3 (web, validation, actuator)
+- springdoc-openapi (Swagger UI / OpenAPI docs)
 - JavaParser (AST parsing)
 - Jackson (JSON report serialization)
 - JUnit 5 + Mockito + JaCoCo (tests & coverage)
@@ -173,15 +174,21 @@ Errors return `400` with a consistent body:
 - Invalid Java source → `400` (`SourceParseException`)
 - Blank `source` → `400` (bean validation)
 
+### API Documentation (Swagger / OpenAPI)
+With the service running:
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- OpenAPI spec: `http://localhost:8080/v3/api-docs`
+
 ### Health
 `GET /actuator/health` returns liveness/readiness status (`{"status":"UP", ...}`).
 
 ## Testing
-42 tests (JUnit 5 + Mockito + Spring Boot Test) cover every rule (including
+44 tests (JUnit 5 + Mockito + Spring Boot Test) cover every rule (including
 regression tests for the historical nested-loop false-positive bug), the rule
 engine, config loading, AST helpers, the report model, both formatters, the
-service, the controller (`@WebMvcTest`), and a full-stack HTTP integration test
-(`@SpringBootTest`). Run with `mvn test`; coverage is reported via JaCoCo.
+service, the controller (`@WebMvcTest`), the OpenAPI spec, and a full-stack HTTP
+integration test (`@SpringBootTest`). Run with `mvn test`; coverage is reported
+via JaCoCo.
 
 ## Extending
 Add a rule by implementing `CodeRule` and registering it in
