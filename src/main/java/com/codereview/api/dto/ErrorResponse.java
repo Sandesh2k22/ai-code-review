@@ -2,7 +2,6 @@ package com.codereview.api.dto;
 
 import java.time.Instant;
 
-/** Standard error payload returned by the API for 4xx/5xx responses. */
 public class ErrorResponse {
 
     private final Instant timestamp;

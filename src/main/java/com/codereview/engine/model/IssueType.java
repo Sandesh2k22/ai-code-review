@@ -1,12 +1,5 @@
 package com.codereview.engine.model;
 
-/**
- * Catalogue of code-quality / security issues the engine can report.
- *
- * <p>Each constant carries a human-readable {@link #getLabel() label} which is
- * the single source of truth for how the issue appears in reports. Keeping the
- * label here (rather than as a magic string in each rule) prevents drift.
- */
 public enum IssueType {
 
     LONG_METHOD("Long Method"),

@@ -11,7 +11,6 @@ import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Flags classes that declare more methods than the configured maximum. */
 public class GodClassRule implements CodeRule {
 
     private final int maxMethods;
@@ -25,7 +24,7 @@ public class GodClassRule implements CodeRule {
         List<Issue> issues = new ArrayList<>();
 
         cu.findAll(ClassOrInterfaceDeclaration.class).forEach(clazz -> {
-            if (clazz.getMethods().size() > maxMethods) {
+            if (clazz.getMethods().stream().filter(m -> m.getBody().isPresent()).count() > maxMethods) {
                 issues.add(new Issue(
                         fileName,
                         clazz.getNameAsString(),

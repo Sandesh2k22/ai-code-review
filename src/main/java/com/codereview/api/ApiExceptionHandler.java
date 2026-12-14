@@ -8,17 +8,14 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-/** Translates domain/validation exceptions into consistent JSON error responses. */
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
-    /** Invalid Java source supplied by the client. */
     @ExceptionHandler(SourceParseException.class)
     public ResponseEntity<ErrorResponse> handleParse(SourceParseException ex) {
         return badRequest(ex.getMessage());
     }
 
-    /** Bean-validation failures on the request body. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException ex) {
         String message = ex.getBindingResult().getFieldErrors().stream()

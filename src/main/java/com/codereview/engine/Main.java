@@ -8,18 +8,15 @@ import com.codereview.engine.report.ConsoleReportFormatter;
 import com.codereview.engine.report.JsonReportFormatter;
 import com.codereview.engine.report.ReportFormatter;
 import com.github.javaparser.ast.CompilationUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.util.List;
 
-/**
- * Command-line entry point.
- *
- * <p>Usage: {@code Main [path/to/File.java] [--format=text|json]}
- * (defaults to the bundled sample file and text output).
- */
 public class Main {
 
+    private static final Logger logger = LoggerFactory.getLogger(Main.class);
     private static final String DEFAULT_FILE = "src/main/resources/sample/SampleTest.java";
 
     public static void main(String[] args) {
@@ -36,10 +33,11 @@ public class Main {
 
         File file = new File(path);
         if (!file.exists()) {
-            System.err.println("Source file not found: " + file.getAbsolutePath());
+            logger.error("Source file not found: {}", file.getAbsolutePath());
             System.exit(1);
         }
 
+        logger.info("Analyzing file: {}", file.getAbsolutePath());
         JavaASTParser parser = new JavaASTParser();
         CompilationUnit cu = parser.parse(file);
 
@@ -50,6 +48,7 @@ public class Main {
         ReportFormatter formatter = formatterFor(format);
 
         System.out.println(formatter.format(report));
+        logger.info("Analysis complete. Total issues: {}", report.getTotalIssues());
     }
 
     private static ReportFormatter formatterFor(String format) {
@@ -57,7 +56,7 @@ public class Main {
             case "json" -> new JsonReportFormatter();
             case "text", "console" -> new ConsoleReportFormatter();
             default -> {
-                System.err.println("Unknown format '" + format + "'; using text");
+                logger.warn("Unknown format '{}'; using text", format);
                 yield new ConsoleReportFormatter();
             }
         };

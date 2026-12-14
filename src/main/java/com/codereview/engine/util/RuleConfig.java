@@ -4,19 +4,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
-/**
- * Externalised, overridable thresholds for the rules.
- *
- * <p>Values are loaded from {@code rules.properties} on the classpath when
- * present; any missing key falls back to a safe built-in default. This replaces
- * the previous {@code public static final} constants, which baked test-only
- * values into the binary and could not be tuned per project.
- */
 public final class RuleConfig {
 
     private static final String RESOURCE = "rules.properties";
 
-    // Built-in defaults (used when a property is absent).
     private static final int DEFAULT_MAX_METHOD_LINES = 40;
     private static final int DEFAULT_MAX_METHODS_PER_CLASS = 20;
     private static final int DEFAULT_MAGIC_NUMBER_MAX_ABS = 2;
@@ -31,7 +22,6 @@ public final class RuleConfig {
         this.magicNumberMaxAbs = magicNumberMaxAbs;
     }
 
-    /** Loads configuration from the classpath, falling back to defaults. */
     public static RuleConfig load() {
         Properties props = new Properties();
         try (InputStream in = RuleConfig.class.getClassLoader().getResourceAsStream(RESOURCE)) {
@@ -39,7 +29,6 @@ public final class RuleConfig {
                 props.load(in);
             }
         } catch (IOException e) {
-            // Non-fatal: proceed with defaults rather than failing analysis.
             System.err.println("Warning: could not read " + RESOURCE + " (" + e.getMessage() + "); using defaults");
         }
         return new RuleConfig(
@@ -49,7 +38,6 @@ public final class RuleConfig {
         );
     }
 
-    /** Default configuration with no external overrides. */
     public static RuleConfig defaults() {
         return new RuleConfig(
                 DEFAULT_MAX_METHOD_LINES,
@@ -79,7 +67,6 @@ public final class RuleConfig {
         return maxMethodsPerClass;
     }
 
-    /** Absolute integer values at or below this are treated as non-magic (e.g. 0,1,2). */
     public int getMagicNumberMaxAbs() {
         return magicNumberMaxAbs;
     }

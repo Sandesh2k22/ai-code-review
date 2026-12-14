@@ -2,10 +2,6 @@ package com.codereview.engine.model;
 
 import java.util.Objects;
 
-/**
- * Immutable description of a single finding produced by a rule: what kind of
- * issue, how severe, and where it was found.
- */
 public final class Issue {
 
     private final String fileName;

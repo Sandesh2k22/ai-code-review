@@ -11,7 +11,6 @@ import com.github.javaparser.ast.body.MethodDeclaration;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Flags methods whose body spans more source lines than the configured maximum. */
 public class LongMethodRule implements CodeRule {
 
     private final int maxLines;

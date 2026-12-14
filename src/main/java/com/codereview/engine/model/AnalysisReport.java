@@ -4,14 +4,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * The outcome of analysing a single source file: the file's name, the issues
- * found, and derived summary statistics.
- *
- * <p>This is the transport object between the analysis engine and any renderer
- * (console, JSON, REST response, PR comment). Keeping it separate from the
- * rendering keeps the engine output format-agnostic.
- */
 public final class AnalysisReport {
 
     private final String fileName;
@@ -34,7 +26,6 @@ public final class AnalysisReport {
         return issues.size();
     }
 
-    /** Number of issues per {@link Severity}, ordered by the enum's declaration. */
     public Map<Severity, Long> getCountsBySeverity() {
         Map<Severity, Long> counts = new EnumMap<>(Severity.class);
         for (Issue issue : issues) {

@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** REST endpoints for on-demand code analysis. */
 @RestController
 @RequestMapping("/api/v1")
 @Tag(name = "Analysis", description = "On-demand static analysis of Java source")
@@ -25,12 +24,6 @@ public class AnalysisController {
         this.analysisService = analysisService;
     }
 
-    /**
-     * Analyses a Java source snippet and returns a structured report.
-     *
-     * @return {@code 200} with the {@link AnalysisReport}; {@code 400} if the
-     *         request is invalid or the source cannot be parsed.
-     */
     @Operation(summary = "Analyse a Java source snippet",
             description = "Parses the supplied source and applies all rules, returning "
                     + "the issues found plus a severity summary.")

@@ -195,7 +195,3 @@ Add a rule by implementing `CodeRule` and registering it in
 `RuleEngine.defaultRules(...)`. Add a new `IssueType` label for it. Thresholds,
 if any, belong in `RuleConfig` + `rules.properties`.
 
-## Roadmap
-This engine is Phase 1 of a larger platform. Planned next phases (subject to
-prioritisation): Spring Boot REST wrapper, GitHub PR/webhook integration,
-AI-assisted review, security scanning, and multi-language support.

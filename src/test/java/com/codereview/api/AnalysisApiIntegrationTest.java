@@ -5,7 +5,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Map;
@@ -20,6 +23,23 @@ class AnalysisApiIntegrationTest {
     @Autowired
     private TestRestTemplate rest;
 
+    private HttpHeaders authHeaders() {
+        String username = "testuser_" + System.nanoTime();
+        rest.postForEntity(
+                "/api/v1/auth/register",
+                Map.of("username", username, "email", username + "@example.com", "password", "Password123!"),
+                String.class);
+        ResponseEntity<JsonNode> loginResp = rest.postForEntity(
+                "/api/v1/auth/login",
+                Map.of("username", username, "password", "Password123!"),
+                JsonNode.class);
+        String token = loginResp.getBody().get("token").asText();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(token);
+        return headers;
+    }
+
     @Test
     void analyzeEndpointReturnsStructuredReport() {
         String source = "class Demo { void run(){"
@@ -28,7 +48,7 @@ class AnalysisApiIntegrationTest {
 
         ResponseEntity<JsonNode> response = rest.postForEntity(
                 "/api/v1/analyze",
-                Map.of("fileName", "Demo.java", "source", source),
+                new HttpEntity<>(Map.of("fileName", "Demo.java", "source", source), authHeaders()),
                 JsonNode.class);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
@@ -42,7 +62,7 @@ class AnalysisApiIntegrationTest {
     void invalidSourceReturns400() {
         ResponseEntity<JsonNode> response = rest.postForEntity(
                 "/api/v1/analyze",
-                Map.of("source", "class Broken { this is not valid "),
+                new HttpEntity<>(Map.of("source", "class Broken { this is not valid "), authHeaders()),
                 JsonNode.class);
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());

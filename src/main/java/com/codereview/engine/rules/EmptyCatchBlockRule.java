@@ -10,11 +10,6 @@ import com.github.javaparser.ast.stmt.CatchClause;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Flags {@code catch} blocks that silently swallow exceptions — an empty body
- * with no statements and no explanatory comment. This is a classic source of
- * hidden bugs and lost diagnostics.
- */
 public class EmptyCatchBlockRule implements CodeRule {
 
     @Override

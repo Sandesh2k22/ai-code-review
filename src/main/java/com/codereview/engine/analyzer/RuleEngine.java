@@ -14,25 +14,18 @@ import com.github.javaparser.ast.CompilationUnit;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Applies the full set of registered {@link CodeRule}s to a parsed compilation
- * unit and aggregates their findings.
- */
 public class RuleEngine {
 
     private final List<CodeRule> rules;
 
-    /** Builds an engine using configuration loaded from the classpath. */
     public RuleEngine() {
         this(RuleConfig.load());
     }
 
-    /** Builds an engine with an explicit configuration (useful for tests). */
     public RuleEngine(RuleConfig config) {
         this.rules = defaultRules(config);
     }
 
-    /** Builds an engine with a caller-supplied rule set. */
     public RuleEngine(List<CodeRule> rules) {
         this.rules = new ArrayList<>(rules);
     }

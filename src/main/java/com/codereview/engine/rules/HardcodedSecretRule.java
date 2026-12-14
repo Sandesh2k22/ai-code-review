@@ -17,14 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/**
- * Flags string literals assigned to variables/fields whose name suggests a
- * credential (password, secret, api key, token, …). A hardcoded secret is a
- * high-severity security issue: it leaks into version control and binaries.
- *
- * <p>Detection is name-based and deliberately conservative to keep false
- * positives low; it does not attempt entropy analysis.
- */
 public class HardcodedSecretRule implements CodeRule {
 
     private static final Pattern SECRET_NAME = Pattern.compile(
@@ -36,7 +28,6 @@ public class HardcodedSecretRule implements CodeRule {
     public List<Issue> apply(CompilationUnit cu, String fileName) {
         List<Issue> issues = new ArrayList<>();
 
-        // Declarations: String password = "hunter2";
         cu.findAll(VariableDeclarator.class).forEach(decl -> {
             if (looksLikeSecret(decl.getNameAsString())) {
                 decl.getInitializer()
@@ -45,7 +36,6 @@ public class HardcodedSecretRule implements CodeRule {
             }
         });
 
-        // Assignments: this.apiKey = "abc123";
         cu.findAll(AssignExpr.class).forEach(assign -> {
             String target = targetName(assign.getTarget());
             if (target != null && looksLikeSecret(target) && isNonEmptyStringLiteral(assign.getValue())) {

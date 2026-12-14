@@ -16,11 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Flags methods that contain a loop nested inside another loop (an indicator of
- * quadratic-or-worse complexity). Covers {@code for}, enhanced-{@code for},
- * {@code while} and {@code do-while}.
- */
 public class NestedLoopRule implements CodeRule {
 
     @Override
@@ -28,25 +23,22 @@ public class NestedLoopRule implements CodeRule {
         List<Issue> issues = new ArrayList<>();
 
         cu.findAll(MethodDeclaration.class).forEach(method -> {
-            boolean hasNestedLoop = collectLoops(method).stream()
-                    .anyMatch(loop -> hasEnclosingLoop(loop, method));
-
-            if (hasNestedLoop) {
-                issues.add(new Issue(
-                        fileName,
-                        AstUtils.enclosingClassName(method),
-                        method.getNameAsString(),
-                        IssueType.NESTED_LOOP,
-                        Severity.HIGH,
-                        AstUtils.beginLine(method)
-                ));
-            }
+            List<Node> loops = collectLoops(method);
+            loops.stream()
+                    .filter(loop -> hasEnclosingLoop(loop, method))
+                    .forEach(loop -> issues.add(new Issue(
+                            fileName,
+                            AstUtils.enclosingClassName(method),
+                            method.getNameAsString(),
+                            IssueType.NESTED_LOOP,
+                            Severity.HIGH,
+                            AstUtils.beginLine(loop)
+                    )));
         });
 
         return issues;
     }
 
-    /** Every loop statement (for, for-each, while, do-while) inside the method. */
     private List<Node> collectLoops(MethodDeclaration method) {
         List<Node> loops = new ArrayList<>();
         loops.addAll(method.findAll(ForStmt.class));
@@ -56,10 +48,6 @@ public class NestedLoopRule implements CodeRule {
         return loops;
     }
 
-    /**
-     * Walks up from {@code loop} (excluding itself) to {@code boundary},
-     * returning {@code true} if any ancestor within the method is also a loop.
-     */
     private boolean hasEnclosingLoop(Node loop, MethodDeclaration boundary) {
         Optional<Node> current = loop.getParentNode();
         while (current.isPresent() && current.get() != boundary) {

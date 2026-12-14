@@ -7,10 +7,6 @@ import com.codereview.engine.model.Severity;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * Renders a human-readable console report. Preserves the original report layout
- * (header / issue lines / divider) and adds a one-line severity summary.
- */
 public class ConsoleReportFormatter implements ReportFormatter {
 
     @Override

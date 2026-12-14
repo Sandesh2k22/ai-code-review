@@ -5,17 +5,17 @@ import com.codereview.engine.model.AnalysisReport;
 import com.codereview.engine.model.Issue;
 import com.codereview.engine.parser.JavaASTParser;
 import com.github.javaparser.ast.CompilationUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Application service that ties parsing and rule evaluation together and returns
- * a rendered-format-agnostic {@link AnalysisReport}.
- */
 @Service
 public class AnalysisService {
 
+    private static final Logger logger = LoggerFactory.getLogger(AnalysisService.class);
     private static final String DEFAULT_NAME = "input.java";
 
     private final JavaASTParser parser;
@@ -26,18 +26,14 @@ public class AnalysisService {
         this.engine = engine;
     }
 
-    /**
-     * Analyses a Java source string.
-     *
-     * @param fileName logical name for the source (may be {@code null}/blank)
-     * @param source   Java source code
-     * @return the analysis report
-     * @throws com.codereview.engine.parser.SourceParseException if the source is invalid
-     */
+    @Cacheable(value = "analysisResults", key = "#source.hashCode()")
     public AnalysisReport analyze(String fileName, String source) {
+        logger.info("Analyzing source code for file: {}", fileName);
         String name = (fileName == null || fileName.isBlank()) ? DEFAULT_NAME : fileName;
         CompilationUnit cu = parser.parse(source);
         List<Issue> issues = engine.execute(cu, name);
-        return new AnalysisReport(name, issues);
+        AnalysisReport report = new AnalysisReport(name, issues);
+        logger.info("Analysis complete. Total issues: {}", report.getTotalIssues());
+        return report;
     }
 }

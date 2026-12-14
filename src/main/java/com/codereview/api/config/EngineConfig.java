@@ -6,10 +6,6 @@ import com.codereview.engine.util.RuleConfig;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Exposes the stateless engine collaborators as singleton Spring beans so they
- * can be injected into services (and swapped in tests).
- */
 @Configuration
 public class EngineConfig {
 
