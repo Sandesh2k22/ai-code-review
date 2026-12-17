@@ -45,6 +45,12 @@ public class AiReview {
     @Column(name = "architecture_recommendation", columnDefinition = "TEXT")
     private String architectureRecommendation;
 
+    @Column(name = "summary", columnDefinition = "TEXT")
+    private String summary;
+
+    @Column(name = "quality_score")
+    private Integer qualityScore;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -142,6 +148,22 @@ public class AiReview {
 
     public void setArchitectureRecommendation(String architectureRecommendation) {
         this.architectureRecommendation = architectureRecommendation;
+    }
+
+    public String getSummary() {
+        return summary;
+    }
+
+    public void setSummary(String summary) {
+        this.summary = summary;
+    }
+
+    public Integer getQualityScore() {
+        return qualityScore;
+    }
+
+    public void setQualityScore(Integer qualityScore) {
+        this.qualityScore = qualityScore;
     }
 
     public LocalDateTime getCreatedAt() {

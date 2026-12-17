@@ -7,7 +7,9 @@ public enum IssueType {
     NESTED_LOOP("Nested Loop Detected"),
     EMPTY_CATCH("Empty Catch Block"),
     MAGIC_NUMBER("Magic Number"),
-    HARDCODED_SECRET("Hardcoded Secret");
+    HARDCODED_SECRET("Hardcoded Secret"),
+    CODE_SMELL("Code Smell"),
+    BUG_RISK("Bug Risk");
 
     private final String label;
 

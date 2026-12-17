@@ -32,14 +32,17 @@ public class Analysis {
     @Column(name = "total_issues")
     private Integer totalIssues = 0;
 
-    @Column(name = "high_severity_count")
-    private Integer highSeverityCount = 0;
+    @Column(name = "critical_count")
+    private Integer criticalCount = 0;
 
-    @Column(name = "medium_severity_count")
-    private Integer mediumSeverityCount = 0;
+    @Column(name = "high_count")
+    private Integer highCount = 0;
 
-    @Column(name = "low_severity_count")
-    private Integer lowSeverityCount = 0;
+    @Column(name = "medium_count")
+    private Integer mediumCount = 0;
+
+    @Column(name = "low_count")
+    private Integer lowCount = 0;
 
     @Column(name = "started_at")
     private LocalDateTime startedAt;
@@ -116,28 +119,36 @@ public class Analysis {
         this.totalIssues = totalIssues;
     }
 
-    public Integer getHighSeverityCount() {
-        return highSeverityCount;
+    public Integer getCriticalCount() {
+        return criticalCount;
     }
 
-    public void setHighSeverityCount(Integer highSeverityCount) {
-        this.highSeverityCount = highSeverityCount;
+    public void setCriticalCount(Integer criticalCount) {
+        this.criticalCount = criticalCount;
     }
 
-    public Integer getMediumSeverityCount() {
-        return mediumSeverityCount;
+    public Integer getHighCount() {
+        return highCount;
     }
 
-    public void setMediumSeverityCount(Integer mediumSeverityCount) {
-        this.mediumSeverityCount = mediumSeverityCount;
+    public void setHighCount(Integer highCount) {
+        this.highCount = highCount;
     }
 
-    public Integer getLowSeverityCount() {
-        return lowSeverityCount;
+    public Integer getMediumCount() {
+        return mediumCount;
     }
 
-    public void setLowSeverityCount(Integer lowSeverityCount) {
-        this.lowSeverityCount = lowSeverityCount;
+    public void setMediumCount(Integer mediumCount) {
+        this.mediumCount = mediumCount;
+    }
+
+    public Integer getLowCount() {
+        return lowCount;
+    }
+
+    public void setLowCount(Integer lowCount) {
+        this.lowCount = lowCount;
     }
 
     public LocalDateTime getStartedAt() {
